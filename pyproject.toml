@@ -1,12 +1,25 @@
-[project]
+[tool.poetry]
 name = "api2spec-fixture-drf"
 version = "0.1.0"
-requires-python = ">=3.11"
-dependencies = [
-    "django>=5.0",
-    "djangorestframework>=3.14.0",
-]
+description = "Django REST Framework fixture for api2spec testing"
+authors = []
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.11"
+django = ">=5.0"
+djangorestframework = ">=3.14.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=7.0"
+pytest-django = ">=4.5"
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "settings"
+python_files = ["test_*.py", "*_test.py"]
+pythonpath = ["."]

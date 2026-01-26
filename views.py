@@ -1,7 +1,12 @@
 from rest_framework import status
 from rest_framework.decorators import api_view
+from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+
+# Simulated "not found" threshold for fixture API
+MAX_VALID_ID = 100
 
 
 @api_view(["GET"])
@@ -30,19 +35,27 @@ class UserList(APIView):
 
 class UserDetail(APIView):
     def get(self, request, pk):
+        if pk > MAX_VALID_ID:
+            raise NotFound(detail="User not found")
         return Response({"id": pk, "name": "Sample User", "email": "user@example.com"})
 
     def put(self, request, pk):
+        if pk > MAX_VALID_ID:
+            raise NotFound(detail="User not found")
         user = request.data.copy()
         user["id"] = pk
         return Response(user)
 
     def delete(self, request, pk):
+        if pk > MAX_VALID_ID:
+            raise NotFound(detail="User not found")
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class UserPosts(APIView):
     def get(self, request, user_id):
+        if user_id > MAX_VALID_ID:
+            raise NotFound(detail="User not found")
         posts = [{"id": 1, "user_id": user_id, "title": "User Post", "body": "Content"}]
         return Response(posts)
 
@@ -63,4 +76,6 @@ class PostList(APIView):
 
 class PostDetail(APIView):
     def get(self, request, pk):
+        if pk > MAX_VALID_ID:
+            raise NotFound(detail="Post not found")
         return Response({"id": pk, "user_id": 1, "title": "Sample Post", "body": "Post body"})
